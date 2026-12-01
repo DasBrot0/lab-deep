@@ -1,0 +1,5 @@
+[2026-12-01 11:14:30] Split 1 | train 240 | val 1625 (grupos [8, 9, 10]) | test 3783
+[2026-12-01 11:14:31] ViTVideoDesdeCero: 14.8M parámetros (14.8M entrenables)
+[2026-12-01 11:14:31] Precisión: torch.bfloat16 | pasos por época: 3 | épocas: 1
+[2026-12-01 11:15:06] Época   1 | train loss 4.7250 acc 0.0052 | val loss 4.6028 acc 0.0148 * | 35s
+[2026-12-01 11:15:06] Evaluando en test con mejor.pt (época 1)

@@ -1,0 +1,12 @@
+# Datos pesados (no caben en GitHub)
+lab/UCF-101/
+lab/*.rar
+lab/*.zip
+datos/
+# Checkpoints y logs de entrenamiento
+resultados/**/*.pt
+resultados/**/*.npz
+*.log
+__pycache__/
+codigo_ejemplo/
+EOF

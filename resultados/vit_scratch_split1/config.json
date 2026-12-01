@@ -1,0 +1,32 @@
+{
+  "split": 1,
+  "frames": 16,
+  "tam": 112,
+  "fraccion_train": 1.0,
+  "dim": 384,
+  "profundidad": 8,
+  "cabezas": 6,
+  "tubelet": [
+    2,
+    16,
+    16
+  ],
+  "drop_path": 0.1,
+  "dropout_cabeza": 0.3,
+  "epocas": 150,
+  "epocas_calentamiento": 10,
+  "batch_size": 64,
+  "batch_size_eval": 128,
+  "lr": 0.0005,
+  "peso_decay": 0.05,
+  "suavizado": 0.1,
+  "paciencia": 30,
+  "sin_mixup": false,
+  "intensidad_color": 0.3,
+  "prob_borrado": 0.25,
+  "workers": 8,
+  "nombre": "vit_scratch",
+  "benchmark": 0,
+  "reanudar": false,
+  "solo_evaluar": false
+}

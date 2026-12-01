@@ -1,0 +1,32 @@
+{
+  "split": 1,
+  "frames": 16,
+  "tam": 112,
+  "fraccion_train": 0.03,
+  "dim": 384,
+  "profundidad": 8,
+  "cabezas": 6,
+  "tubelet": [
+    2,
+    16,
+    16
+  ],
+  "drop_path": 0.1,
+  "dropout_cabeza": 0.3,
+  "epocas": 1,
+  "epocas_calentamiento": 1,
+  "batch_size": 64,
+  "batch_size_eval": 128,
+  "lr": 0.0005,
+  "peso_decay": 0.05,
+  "suavizado": 0.1,
+  "paciencia": 30,
+  "sin_mixup": false,
+  "intensidad_color": 0.3,
+  "prob_borrado": 0.25,
+  "workers": 2,
+  "nombre": "smoke",
+  "benchmark": 0,
+  "reanudar": false,
+  "solo_evaluar": false
+}

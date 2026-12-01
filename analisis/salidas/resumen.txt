@@ -1,0 +1,64 @@
+=== UCF-101: resumen ===
+Videos: 13320 | Clases: 101 | classInd: 101
+Videos sin asignar a split1 (NA): 0
+Split 1: train=9537  test=3783
+Split 2: train=9586  test=3734
+Split 3: train=9624  test=3696
+
+--- Balance (videos por clase, total) ---
+min=100 (Skijet)  max=167 (CricketShot)  media=131.9  std=18.3
+Ratio desbalance max/min = 1.67   CV = 0.139
+Entropía normalizada = 0.9979  (1.0 = perfectamente balanceado)
+Split1 train: min=72 max=121 ratio=1.68
+Clases con < 100 videos: 0   con >= 150: 22
+
+10 clases con menos videos:
+clase
+Skijet            100
+TaiChi            100
+PullUps           100
+PlayingViolin     100
+BreastStroke      101
+PushUps           102
+UnevenBars        104
+PlayingPiano      105
+BalanceBeam       108
+BlowingCandles    109
+
+10 clases con más videos:
+clase
+PlayingGuitar        160
+BenchPress           160
+Drumming             161
+ShavingBeard         161
+BoxingPunchingBag    163
+HorseRiding          164
+PlayingDhol          164
+PlayingCello         164
+TennisSwing          166
+CricketShot          167
+
+--- Video ---
+frames      min=29.0 p5=73.0 med=167.0 p95=362.0 max=1776.0
+fps         min=25.0 p5=25.0 med=25.0 p95=30.0 max=30.0
+duracion_s  min=1.1 p5=2.8 med=6.5 p95=13.9 max=71.0
+mb          min=0.0 p5=0.2 med=0.4 p95=1.1 max=6.4
+Resoluciones:
+ancho  alto
+320    240     13316
+400    226         4
+FPS (redondeado):
+fps
+25.00    10810
+29.97     2502
+29.92        8
+Videos con < 16 frames: 0  | < 32: 3  | < 64: 282
+Videos con 0 frames (corruptos/ilegibles): 0
+
+--- Grupos (fuga de datos) ---
+Grupos por clase: [np.int64(25)]
+Clips por grupo: min=4 max=7
+Grupos compartidos train/test en split1 (debe ser 0): 0
+Grupos en test split1: [np.int64(1), np.int64(2), np.int64(3), np.int64(4), np.int64(5), np.int64(6), np.int64(7)]
+
+Duración mediana por clase: min=2.8s (JumpingJack)  max=16.4s (PlayingSitar)
