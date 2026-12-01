@@ -12,8 +12,13 @@
   (`entrenamiento/train_siamese.py`).
 - **Plazo: todo tiene que estar terminado antes de las 12:50.** Ajusta las épocas para cumplirlo
   (paso 6).
-- La siamesa también se lanzó en la PC principal como respaldo. Si las dos terminan, se usa la que
-  tenga mejor mAP de validación.
+- En la PC principal la siamesa alcanzó a completar 1 época (val mAP 0.83) y se detuvo para liberar
+  la GPU. Ese checkpoint queda como respaldo; esta PC hace el entrenamiento completo.
+- Sin otros procesos en la GPU: correr varios entrenamientos en la misma GPU la hizo ~10 veces más
+  lenta por época.
+- Ojo al leer las métricas: el `R@1` de validación sale inflado porque compara videos de val contra
+  val, y ahí hay clips del mismo grupo. Las métricas honestas son las de
+  `test_vs_galeria_train` (los grupos de test y de la galería son disjuntos).
 
 ## Paso 1: Revisar la máquina
 

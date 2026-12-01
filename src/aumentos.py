@@ -49,7 +49,8 @@ class AumentoVideoGPU:
     # --- Entrenamiento (un clip [T, C, H, W]) ---
     def _aumentar_clip(self, clip):
         i, j, h, w = RandomResizedCrop.get_params(clip, self.escala, self.relacion)
-        clip = TF.resized_crop(clip, i, j, h, w, [self.tam, self.tam], antialias=True)
+        # antialias=False: el kernel CUDA con antialias provocó "illegal memory access" en Windows
+        clip = TF.resized_crop(clip, i, j, h, w, [self.tam, self.tam], antialias=False)
 
         if torch.rand(1).item() < 0.5:
             clip = clip.flip(-1)
