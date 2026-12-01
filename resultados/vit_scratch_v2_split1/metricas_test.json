@@ -1,0 +1,9 @@
+{
+  "top1": 0.37430610626486915,
+  "top5": 0.6243721913825007,
+  "acc_promedio_por_clase": 0.3759424789774652,
+  "f1_macro": 0.3576790216550688,
+  "n_videos": 3783,
+  "vistas_por_video": 4,
+  "epoca_mejor": 23
+}

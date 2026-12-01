@@ -21,7 +21,7 @@ from pathlib import Path
 sys.path.append(str(Path(__file__).resolve().parents[1]))
 
 from src import config
-from src.aumentos import AumentoVideoGPU
+from src.aumentos import AumentoVideoGPU, MixupCutmix
 from src.datos import cargar_indice, crear_cargador, leer_clases, particionar, submuestrear
 from src.entrenamiento import (DISPOSITIVO, Registro, configurar_precision, configurar_semilla,
                                crear_optimizador, entrenar_clasificador, guardar_json, medir_velocidad,
@@ -57,6 +57,7 @@ def parsear_argumentos():
     p.add_argument("--peso_decay", type=float, default=0.05)
     p.add_argument("--suavizado", type=float, default=0.1)
     p.add_argument("--paciencia", type=int, default=7)
+    p.add_argument("--mixup", action="store_true", help="Activa Mixup/CutMix (reduce el sobreajuste)")
     # --- Ejecución ---
     p.add_argument("--workers", type=int, default=8)
     p.add_argument("--nombre", default="vit_pretrained")
@@ -103,6 +104,7 @@ def main():
     media, std = modelo.normalizacion()
     aumento_train = AumentoVideoGPU(args.tam, media, std, entrenamiento=True, escala=(0.4, 1.0))
     aumento_eval = AumentoVideoGPU(args.tam, media, std, entrenamiento=False)
+    mezcla = MixupCutmix(len(nombres_clases), suavizado=args.suavizado) if args.mixup else None
 
     # --- Benchmark ---
     if args.benchmark > 0:
@@ -110,7 +112,7 @@ def main():
         optimizador = crear_optimizador(modelo, args.lr, args.peso_decay, "backbone.", args.factor_lr_backbone)
         programador = programador_coseno(optimizador, 10**6, 0)
         modelo.train()
-        medir_velocidad(lambda c, y: paso_entrenamiento(modelo, c, y, aumento_train, None, args.suavizado,
+        medir_velocidad(lambda c, y: paso_entrenamiento(modelo, c, y, aumento_train, mezcla, args.suavizado,
                                                         len(nombres_clases), optimizador, programador, scaler, dtype),
                         cargador_train, args.benchmark, registro)
         return
@@ -118,7 +120,7 @@ def main():
     # --- Entrenamiento ---
     if not args.solo_evaluar:
         entrenar_clasificador(modelo, cargador_train, cargador_val, aumento_train, aumento_eval,
-                              args, dir_salida, len(nombres_clases),
+                              args, dir_salida, len(nombres_clases), mezcla=mezcla,
                               prefijo_lento="backbone.", factor_lento=args.factor_lr_backbone)
 
     # --- Evaluación en test ---

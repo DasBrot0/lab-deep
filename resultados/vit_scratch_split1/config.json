@@ -13,7 +13,7 @@
   ],
   "drop_path": 0.1,
   "dropout_cabeza": 0.3,
-  "epocas": 150,
+  "epocas": 80,
   "epocas_calentamiento": 10,
   "batch_size": 64,
   "batch_size_eval": 128,
@@ -27,6 +27,6 @@
   "workers": 8,
   "nombre": "vit_scratch",
   "benchmark": 0,
-  "reanudar": false,
+  "reanudar": true,
   "solo_evaluar": false
 }

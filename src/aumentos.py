@@ -86,7 +86,8 @@ class MixupCutmix:
     con `perdida_etiquetas_suaves`.
     """
 
-    def __init__(self, num_clases, alpha_mixup=0.8, alpha_cutmix=1.0, prob_cutmix=0.5, suavizado=0.1):
+    def __init__(self, num_clases, alpha_mixup=0.8, alpha_cutmix=1.0, prob_cutmix=0.5, suavizado=0.1, prob=1.0):
+        self.prob = prob   # probabilidad de mezclar un batch (si no, solo label smoothing)
         self.num_clases = num_clases
         self.alpha_mixup = alpha_mixup
         self.alpha_cutmix = alpha_cutmix
@@ -95,6 +96,8 @@ class MixupCutmix:
 
     def __call__(self, x, y):
         y = etiquetas_suaves(y, self.num_clases, self.suavizado)
+        if np.random.rand() >= self.prob:
+            return x, y
         x_vuelta, y_vuelta = x.flip(0), y.flip(0)          # se mezcla cada clip con su "espejo" en el batch
 
         if np.random.rand() < self.prob_cutmix:

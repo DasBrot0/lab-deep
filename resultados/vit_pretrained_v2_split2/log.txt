@@ -1,0 +1,3 @@
+[2026-12-01 12:29:06] Split 2 | train 7995 | val 1591 (grupos [1, 2, 3]) | test 3734
+[2026-12-01 12:29:07] ViTVideoPreentrenado (vit_base_patch16_224.augreg2_in21k_ft_in1k): 90.6M parámetros (90.6M entrenables)
+[2026-12-01 12:29:07] Precisión: torch.bfloat16 | pasos por época: 249 | épocas: 6

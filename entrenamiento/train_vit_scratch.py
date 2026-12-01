@@ -20,6 +20,8 @@ from pathlib import Path
 
 sys.path.append(str(Path(__file__).resolve().parents[1]))
 
+import torch
+
 from src import config
 from src.aumentos import AumentoVideoGPU, MixupCutmix
 from src.datos import cargar_indice, crear_cargador, leer_clases, particionar, submuestrear
@@ -57,6 +59,7 @@ def parsear_argumentos():
     p.add_argument("--paciencia", type=int, default=30, help="Early stopping sobre val accuracy")
     # --- Aumento de datos ---
     p.add_argument("--sin_mixup", action="store_true")
+    p.add_argument("--prob_mixup", type=float, default=1.0, help="Fracción de batches con Mixup/CutMix")
     p.add_argument("--intensidad_color", type=float, default=0.3)
     p.add_argument("--prob_borrado", type=float, default=0.25)
     # --- Ejecución ---
@@ -64,6 +67,8 @@ def parsear_argumentos():
     p.add_argument("--nombre", default="vit_scratch")
     p.add_argument("--benchmark", type=int, default=0, help="Si > 0: mide N pasos de entrenamiento y termina")
     p.add_argument("--reanudar", action="store_true")
+    p.add_argument("--init_checkpoint", default=None,
+                   help="Carga SOLO los pesos de un .pt (optimizador y coseno nuevos): warm restart / SGDR")
     p.add_argument("--solo_evaluar", action="store_true")
     return p.parse_args()
 
@@ -94,12 +99,17 @@ def main():
     aumento_train = AumentoVideoGPU(args.tam, media, std, entrenamiento=True, escala=(0.3, 1.0),
                                     intensidad_color=args.intensidad_color, prob_borrado=args.prob_borrado)
     aumento_eval = AumentoVideoGPU(args.tam, media, std, entrenamiento=False)
-    mezcla = None if args.sin_mixup else MixupCutmix(len(nombres_clases), suavizado=args.suavizado)
+    mezcla = None if args.sin_mixup else MixupCutmix(len(nombres_clases), suavizado=args.suavizado,
+                                                      prob=args.prob_mixup)
 
     # --- Modelo ---
     modelo = ViTVideoDesdeCero(len(nombres_clases), frames=args.frames, tam=args.tam, tubelet=tuple(args.tubelet),
                                dim=args.dim, profundidad=args.profundidad, cabezas=args.cabezas,
                                drop_path=args.drop_path, dropout_cabeza=args.dropout_cabeza).to(DISPOSITIVO)
+    if args.init_checkpoint:
+        estado = torch.load(args.init_checkpoint, map_location="cpu", weights_only=False)
+        modelo.load_state_dict(estado["modelo"])
+        registro(f"Pesos iniciales desde {args.init_checkpoint} (época {estado['epoca']}); optimizador y coseno nuevos")
     total, entrenables = contar_parametros(modelo)
     registro(f"ViTVideoDesdeCero: {total:.1f}M parámetros ({entrenables:.1f}M entrenables)")
 

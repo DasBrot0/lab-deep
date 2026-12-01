@@ -20,3 +20,70 @@
 [2026-12-01 11:18:58] Época  17 | train loss 3.8292 acc 0.1903 | val loss 3.2659 acc 0.2185 | 130s
 [2026-12-01 11:21:09] Época  18 | train loss 3.8263 acc 0.2003 | val loss 3.1617 acc 0.2412 | 130s
 [2026-12-01 11:23:19] Época  19 | train loss 3.7656 acc 0.2175 | val loss 3.1227 acc 0.2628 * | 130s
+[2026-12-01 11:25:30] Época  20 | train loss 3.7601 acc 0.2157 | val loss 3.1370 acc 0.2560 | 130s
+[2026-12-01 11:31:24] Split 1 | train 7912 | val 1625 (grupos [8, 9, 10]) | test 3783
+[2026-12-01 11:31:24] ViTVideoDesdeCero: 14.8M parámetros (14.8M entrenables)
+[2026-12-01 11:31:25] Reanudando desde la época 21 (mejor val acc = 0.2628)
+[2026-12-01 11:31:25] Precisión: torch.bfloat16 | pasos por época: 123 | épocas: 80
+[2026-12-01 11:33:34] Época  21 | train loss 3.7512 acc 0.2221 | val loss 3.1082 acc 0.2794 * | 129s
+[2026-12-01 11:34:02] Época  22 | train loss 3.7245 acc 0.2387 | val loss 3.1003 acc 0.2375 | 28s
+[2026-12-01 11:34:28] Época  23 | train loss 3.6759 acc 0.2576 | val loss 3.1055 acc 0.2566 | 25s
+[2026-12-01 11:34:56] Época  24 | train loss 3.6486 acc 0.2553 | val loss 3.0373 acc 0.2751 | 28s
+[2026-12-01 11:35:25] Época  25 | train loss 3.5636 acc 0.2741 | val loss 2.9985 acc 0.2794 | 28s
+[2026-12-01 11:35:53] Época  26 | train loss 3.6067 acc 0.2697 | val loss 3.0055 acc 0.3052 * | 28s
+[2026-12-01 11:36:21] Época  27 | train loss 3.6372 acc 0.2717 | val loss 2.9448 acc 0.2997 | 28s
+[2026-12-01 11:36:49] Época  28 | train loss 3.5698 acc 0.2776 | val loss 3.0014 acc 0.2708 | 28s
+[2026-12-01 11:37:18] Época  29 | train loss 3.5450 acc 0.2945 | val loss 2.9534 acc 0.2702 | 28s
+[2026-12-01 11:37:44] Época  30 | train loss 3.5025 acc 0.3116 | val loss 2.8652 acc 0.3052 | 26s
+[2026-12-01 11:38:13] Época  31 | train loss 3.5310 acc 0.3100 | val loss 2.9974 acc 0.2726 | 29s
+[2026-12-01 11:38:41] Época  32 | train loss 3.4107 acc 0.3360 | val loss 2.9141 acc 0.2862 | 28s
+[2026-12-01 11:39:10] Época  33 | train loss 3.3732 acc 0.3465 | val loss 2.9207 acc 0.2794 | 28s
+[2026-12-01 11:39:38] Época  34 | train loss 3.4166 acc 0.3260 | val loss 2.9020 acc 0.2972 | 28s
+[2026-12-01 11:40:07] Época  35 | train loss 3.3892 acc 0.3463 | val loss 2.8515 acc 0.3132 * | 28s
+[2026-12-01 11:40:35] Época  36 | train loss 3.3173 acc 0.3633 | val loss 2.8168 acc 0.3095 | 28s
+[2026-12-01 11:41:02] Época  37 | train loss 3.3321 acc 0.3675 | val loss 2.8249 acc 0.3175 * | 27s
+[2026-12-01 11:41:27] Época  38 | train loss 3.3447 acc 0.3816 | val loss 2.8179 acc 0.3108 | 25s
+[2026-12-01 11:41:56] Época  39 | train loss 3.2837 acc 0.3956 | val loss 2.7617 acc 0.3212 * | 28s
+[2026-12-01 11:42:24] Época  40 | train loss 3.2629 acc 0.4028 | val loss 2.7781 acc 0.3052 | 28s
+[2026-12-01 11:42:52] Época  41 | train loss 3.2580 acc 0.3939 | val loss 2.7860 acc 0.3077 | 28s
+[2026-12-01 11:43:21] Época  42 | train loss 3.2550 acc 0.3966 | val loss 2.7795 acc 0.3231 * | 28s
+[2026-12-01 11:43:49] Época  43 | train loss 3.2430 acc 0.4015 | val loss 2.7616 acc 0.3286 * | 28s
+[2026-12-01 11:44:17] Época  44 | train loss 3.2396 acc 0.4164 | val loss 2.7652 acc 0.3212 | 28s
+[2026-12-01 11:44:42] Época  45 | train loss 3.1854 acc 0.4225 | val loss 2.7923 acc 0.3169 | 24s
+[2026-12-01 11:45:10] Época  46 | train loss 3.1387 acc 0.4470 | val loss 2.7555 acc 0.3403 * | 28s
+[2026-12-01 11:45:39] Época  47 | train loss 3.1903 acc 0.4278 | val loss 2.7718 acc 0.3305 | 28s
+[2026-12-01 11:46:08] Época  48 | train loss 3.2375 acc 0.4054 | val loss 2.7602 acc 0.3249 | 28s
+[2026-12-01 11:46:37] Época  49 | train loss 3.1662 acc 0.4446 | val loss 2.7463 acc 0.3298 | 29s
+[2026-12-01 11:47:06] Época  50 | train loss 3.1155 acc 0.4515 | val loss 2.7545 acc 0.3286 | 29s
+[2026-12-01 11:47:34] Época  51 | train loss 3.1343 acc 0.4572 | val loss 2.7089 acc 0.3305 | 29s
+[2026-12-01 11:48:02] Época  52 | train loss 3.0031 acc 0.4944 | val loss 2.7113 acc 0.3391 | 27s
+[2026-12-01 11:48:25] Época  53 | train loss 3.0988 acc 0.4705 | val loss 2.7280 acc 0.3378 | 23s
+[2026-12-01 11:48:53] Época  54 | train loss 3.0544 acc 0.4887 | val loss 2.6633 acc 0.3471 * | 28s
+[2026-12-01 11:49:21] Época  55 | train loss 2.9822 acc 0.5034 | val loss 2.6858 acc 0.3428 | 28s
+[2026-12-01 11:49:50] Época  56 | train loss 3.0579 acc 0.4907 | val loss 2.6653 acc 0.3477 * | 28s
+[2026-12-01 11:50:18] Época  57 | train loss 3.0194 acc 0.4942 | val loss 2.6322 acc 0.3575 * | 28s
+[2026-12-01 11:50:47] Época  58 | train loss 2.9833 acc 0.5154 | val loss 2.6752 acc 0.3489 | 28s
+[2026-12-01 11:51:13] Época  59 | train loss 2.9311 acc 0.5320 | val loss 2.6574 acc 0.3397 | 26s
+[2026-12-01 11:51:24] Época  60 | train loss 2.9575 acc 0.5227 | val loss 2.6626 acc 0.3471 | 11s
+[2026-12-01 11:51:35] Época  61 | train loss 2.8275 acc 0.5541 | val loss 2.6549 acc 0.3526 | 11s
+[2026-12-01 11:51:46] Época  62 | train loss 2.9136 acc 0.5300 | val loss 2.6588 acc 0.3594 * | 11s
+[2026-12-01 11:51:57] Época  63 | train loss 2.9993 acc 0.5220 | val loss 2.6697 acc 0.3452 | 11s
+[2026-12-01 11:52:08] Época  64 | train loss 2.9289 acc 0.5342 | val loss 2.6389 acc 0.3514 | 11s
+[2026-12-01 11:52:29] Época  65 | train loss 2.9144 acc 0.5408 | val loss 2.6301 acc 0.3612 * | 21s
+[2026-12-01 11:52:57] Época  66 | train loss 2.9248 acc 0.5427 | val loss 2.6154 acc 0.3618 * | 28s
+[2026-12-01 11:53:26] Época  67 | train loss 2.9196 acc 0.5456 | val loss 2.6216 acc 0.3575 | 28s
+[2026-12-01 11:53:55] Época  68 | train loss 2.8635 acc 0.5614 | val loss 2.6243 acc 0.3502 | 29s
+[2026-12-01 11:54:23] Época  69 | train loss 2.8142 acc 0.5700 | val loss 2.6197 acc 0.3563 | 28s
+[2026-12-01 11:54:52] Época  70 | train loss 2.7870 acc 0.5843 | val loss 2.6176 acc 0.3569 | 29s
+[2026-12-01 11:55:21] Época  71 | train loss 2.8838 acc 0.5546 | val loss 2.6206 acc 0.3545 | 28s
+[2026-12-01 11:55:33] Época  72 | train loss 2.8175 acc 0.5769 | val loss 2.6144 acc 0.3545 | 12s
+[2026-12-01 11:55:44] Época  73 | train loss 2.8122 acc 0.5653 | val loss 2.6091 acc 0.3575 | 11s
+[2026-12-01 11:55:54] Época  74 | train loss 2.8557 acc 0.5615 | val loss 2.6095 acc 0.3606 | 10s
+[2026-12-01 11:56:12] Época  75 | train loss 2.8494 acc 0.5583 | val loss 2.6055 acc 0.3588 | 18s
+[2026-12-01 11:56:35] Época  76 | train loss 2.8323 acc 0.5567 | val loss 2.6066 acc 0.3569 | 22s
+[2026-12-01 11:57:03] Época  77 | train loss 2.7690 acc 0.5857 | val loss 2.6094 acc 0.3557 | 28s
+[2026-12-01 11:57:32] Época  78 | train loss 2.8343 acc 0.5700 | val loss 2.6078 acc 0.3551 | 29s
+[2026-12-01 11:58:01] Época  79 | train loss 2.8193 acc 0.5762 | val loss 2.6077 acc 0.3551 | 28s
+[2026-12-01 11:58:29] Época  80 | train loss 2.8640 acc 0.5630 | val loss 2.6078 acc 0.3557 | 28s
+[2026-12-01 11:58:30] Evaluando en test con mejor.pt (época 66)
+[2026-12-01 12:00:53] TEST | top1: 0.3695 | top5: 0.6344 | acc_promedio_por_clase: 0.3701 | f1_macro: 0.3520 | n_videos: 3783 | vistas_por_video: 4 | epoca_mejor: 66

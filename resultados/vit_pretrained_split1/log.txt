@@ -1,3 +1,14 @@
 [2026-12-01 11:14:22] Split 1 | train 7912 | val 1625 (grupos [8, 9, 10]) | test 3783
 [2026-12-01 11:14:24] ViTVideoPreentrenado (vit_base_patch16_224.augreg2_in21k_ft_in1k): 90.6M parámetros (90.6M entrenables)
 [2026-12-01 11:14:24] Precisión: torch.bfloat16 | pasos por época: 247 | épocas: 30
+[2026-12-01 11:28:30] Época   1 | train loss 2.6904 acc 0.5268 | val loss 0.5447 acc 0.8818 * | 844s
+[2026-12-01 11:31:51] Época   2 | train loss 1.0179 acc 0.9505 | val loss 0.5741 acc 0.8640 | 200s
+[2026-12-01 11:34:13] Época   3 | train loss 0.9365 acc 0.9761 | val loss 0.5750 acc 0.8726 | 142s
+[2026-12-01 11:37:42] Época   4 | train loss 0.8845 acc 0.9895 | val loss 0.5553 acc 0.8757 | 207s
+[2026-12-01 11:41:09] Época   5 | train loss 0.8561 acc 0.9928 | val loss 0.5931 acc 0.8726 | 206s
+[2026-12-01 11:44:38] Época   6 | train loss 0.8392 acc 0.9944 | val loss 0.6148 acc 0.8708 | 208s
+[2026-12-01 11:48:04] Época   7 | train loss 0.8237 acc 0.9963 | val loss 0.5768 acc 0.8868 * | 204s
+[2026-12-01 12:01:13] Split 1 | train 7912 | val 1625 (grupos [8, 9, 10]) | test 3783
+[2026-12-01 12:01:14] ViTVideoPreentrenado (vit_base_patch16_224.augreg2_in21k_ft_in1k): 90.6M parámetros (90.6M entrenables)
+[2026-12-01 12:01:16] Evaluando en test con mejor.pt (época 7)
+[2026-12-01 12:05:21] TEST | top1: 0.8943 | top5: 0.9786 | acc_promedio_por_clase: 0.8939 | f1_macro: 0.8932 | n_videos: 3783 | vistas_por_video: 4 | epoca_mejor: 7

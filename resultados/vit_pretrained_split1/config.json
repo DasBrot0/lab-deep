@@ -18,9 +18,10 @@
   "peso_decay": 0.05,
   "suavizado": 0.1,
   "paciencia": 7,
+  "mixup": false,
   "workers": 6,
   "nombre": "vit_pretrained",
   "benchmark": 0,
   "reanudar": false,
-  "solo_evaluar": false
+  "solo_evaluar": true
 }

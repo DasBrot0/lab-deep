@@ -1,2 +1,3 @@
 [2026-12-01 11:14:22] Split 1 | train 7912 | val 1625 (grupos [8, 9, 10]) | test 3783
 [2026-12-01 11:14:24] RedSiamesaVideo: 90.6M parámetros (90.6M entrenables) | batch 32 (8 clases x 4 videos)
+[2026-12-01 11:28:32] Época   1 | triplet loss 0.0751 | tripletas/batch 216 | val mAP 0.8282 R@1 0.9920 * | 846s

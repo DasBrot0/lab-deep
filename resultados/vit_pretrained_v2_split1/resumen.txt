@@ -1,0 +1,133 @@
+RESULTADOS EN TEST — vit_pretrained_v2_split1 — split oficial 1 de UCF-101
+  videos de test: 3783 | vistas por video: 4 | mejor época (por val acc): 4 de 6 (val acc 0.9046)
+
+accuracy (top-1)        : 0.9228
+top-5                   : 0.9868
+macro-F1                : 0.9206
+acc promedio por clase  : 0.9217
+(azar = 1/101 = 0.0099)
+clases con F1 = 1.0: 28 | clases con F1 = 0: 0
+
+REPORTE DE CLASIFICACIÓN (test)
+                    precision  recall  f1-score   support
+ApplyEyeMakeup          1.000   0.955     0.977    44.000
+ApplyLipstick           0.865   1.000     0.928    32.000
+Archery                 0.976   1.000     0.988    41.000
+BabyCrawling            1.000   1.000     1.000    35.000
+BalanceBeam             1.000   1.000     1.000    31.000
+BandMarching            1.000   0.953     0.976    43.000
+BaseballPitch           0.925   0.860     0.892    43.000
+Basketball              0.972   1.000     0.986    35.000
+BasketballDunk          1.000   1.000     1.000    37.000
+BenchPress              0.980   1.000     0.990    48.000
+Biking                  1.000   1.000     1.000    38.000
+Billiards               1.000   1.000     1.000    40.000
+BlowDryHair             0.923   0.947     0.935    38.000
+BlowingCandles          1.000   1.000     1.000    33.000
+BodyWeightSquats        0.667   0.600     0.632    30.000
+Bowling                 0.860   1.000     0.925    43.000
+BoxingPunchingBag       0.700   1.000     0.824    49.000
+BoxingSpeedBag          1.000   0.865     0.928    37.000
+BreastStroke            0.793   0.821     0.807    28.000
+BrushingTeeth           0.893   0.694     0.781    36.000
+CleanAndJerk            0.886   0.939     0.912    33.000
+CliffDiving             1.000   1.000     1.000    39.000
+CricketBowling          0.556   0.556     0.556    36.000
+CricketShot             0.757   0.571     0.651    49.000
+CuttingInKitchen        0.943   1.000     0.971    33.000
+Diving                  0.957   0.978     0.967    45.000
+Drumming                1.000   1.000     1.000    45.000
+Fencing                 1.000   1.000     1.000    34.000
+FieldHockeyPenalty      0.949   0.925     0.937    40.000
+FloorGymnastics         1.000   1.000     1.000    36.000
+FrisbeeCatch            1.000   1.000     1.000    37.000
+FrontCrawl              0.882   0.811     0.845    37.000
+GolfSwing               0.900   0.923     0.911    39.000
+Haircut                 0.939   0.939     0.939    33.000
+Hammering               0.935   0.879     0.906    33.000
+HammerThrow             0.766   0.800     0.783    45.000
+HandstandPushups        0.778   0.750     0.764    28.000
+HandstandWalking        0.864   0.559     0.679    34.000
+HeadMassage             0.891   1.000     0.943    41.000
+HighJump                0.833   0.946     0.886    37.000
+HorseRace               1.000   1.000     1.000    35.000
+HorseRiding             1.000   1.000     1.000    49.000
+HulaHoop                0.872   1.000     0.932    34.000
+IceDancing              1.000   0.978     0.989    46.000
+JavelinThrow            0.960   0.774     0.857    31.000
+JugglingBalls           0.886   0.975     0.929    40.000
+JumpingJack             0.880   0.595     0.710    37.000
+JumpRope                0.870   0.526     0.656    38.000
+Kayaking                0.972   0.972     0.972    36.000
+Knitting                1.000   1.000     1.000    34.000
+LongJump                0.767   0.846     0.805    39.000
+Lunges                  0.857   0.649     0.738    37.000
+MilitaryParade          0.943   1.000     0.971    33.000
+Mixing                  1.000   1.000     1.000    45.000
+MoppingFloor            1.000   1.000     1.000    34.000
+Nunchucks               0.811   0.857     0.833    35.000
+ParallelBars            0.974   1.000     0.987    37.000
+PizzaTossing            0.882   0.909     0.896    33.000
+PlayingCello            1.000   1.000     1.000    44.000
+PlayingDaf              1.000   1.000     1.000    41.000
+PlayingDhol             1.000   1.000     1.000    49.000
+PlayingFlute            0.980   1.000     0.990    48.000
+PlayingGuitar           1.000   1.000     1.000    43.000
+PlayingPiano            1.000   1.000     1.000    28.000
+PlayingSitar            1.000   1.000     1.000    44.000
+PlayingTabla            1.000   1.000     1.000    31.000
+PlayingViolin           1.000   1.000     1.000    28.000
+PoleVault               0.951   0.975     0.963    40.000
+PommelHorse             1.000   1.000     1.000    35.000
+PullUps                 0.848   1.000     0.918    28.000
+Punch                   1.000   0.897     0.946    39.000
+PushUps                 0.897   0.867     0.881    30.000
+Rafting                 1.000   0.964     0.982    28.000
+RockClimbingIndoor      0.976   1.000     0.988    41.000
+RopeClimbing            0.938   0.882     0.909    34.000
+Rowing                  0.973   1.000     0.986    36.000
+SalsaSpin               0.786   0.767     0.776    43.000
+ShavingBeard            0.833   0.814     0.824    43.000
+Shotput                 0.818   0.783     0.800    46.000
+SkateBoarding           0.889   1.000     0.941    32.000
+Skiing                  0.900   0.900     0.900    40.000
+Skijet                  1.000   1.000     1.000    28.000
+SkyDiving               0.969   1.000     0.984    31.000
+SoccerJuggling          0.661   1.000     0.796    39.000
+SoccerPenalty           0.932   1.000     0.965    41.000
+StillRings              0.970   1.000     0.985    32.000
+SumoWrestling           0.971   0.971     0.971    34.000
+Surfing                 0.868   1.000     0.930    33.000
+Swing                   1.000   0.929     0.963    42.000
+TableTennisShot         1.000   1.000     1.000    39.000
+TaiChi                  0.923   0.857     0.889    28.000
+TennisSwing             0.925   1.000     0.961    49.000
+ThrowDiscus             0.707   0.763     0.734    38.000
+TrampolineJumping       0.968   0.938     0.952    32.000
+Typing                  1.000   1.000     1.000    43.000
+UnevenBars              1.000   0.964     0.982    28.000
+VolleyballSpiking       0.972   1.000     0.986    35.000
+WalkingWithDog          1.000   0.889     0.941    36.000
+WallPushups             1.000   0.714     0.833    35.000
+WritingOnBoard          0.978   1.000     0.989    45.000
+YoYo                    0.795   0.861     0.827    36.000
+accuracy                0.923   0.923     0.923     0.923
+macro avg               0.926   0.922     0.921  3783.000
+weighted avg            0.926   0.923     0.921  3783.000
+
+MATRIZ DE CONFUSIÓN — confusiones más frecuentes (real -> predicho, fracción de la fila y n videos)
+             CricketShot -> CricketBowling         0.33  (16)
+           BrushingTeeth -> ShavingBeard           0.19  (7)
+                JumpRope -> SoccerJuggling         0.18  (7)
+        HandstandWalking -> HandstandPushups       0.18  (6)
+          CricketBowling -> CricketShot            0.17  (6)
+               SalsaSpin -> Bowling                0.16  (7)
+             JumpingJack -> BoxingPunchingBag      0.16  (6)
+              FrontCrawl -> BreastStroke           0.16  (6)
+            JavelinThrow -> LongJump               0.16  (5)
+             ThrowDiscus -> HammerThrow            0.16  (6)
+             WallPushups -> SalsaSpin              0.14  (5)
+        HandstandPushups -> BoxingPunchingBag      0.14  (4)
+             HammerThrow -> ThrowDiscus            0.13  (6)
+                 PushUps -> BodyWeightSquats       0.13  (4)
+        BodyWeightSquats -> Nunchucks              0.13  (4)
