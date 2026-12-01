@@ -1,0 +1,58 @@
+RED SIAMESA — siamese_split1 — consultas = test (3783 videos), galería = train+val (9537 videos)
+  mejor época (por val mAP): 13
+
+recall@1       : 0.9212
+recall@5       : 0.9418
+recall@10      : 0.9535
+precision@5    : 0.9149
+mAP            : 0.9036
+acc_knn5       : 0.9191
+f1_macro_knn5  : 0.9179
+(azar: recall@1 ≈ precision@k ≈ mAP ≈ 1/101 = 0.0099)
+
+Métricas test contra test (solo referencia; ahí sí hay clips del mismo grupo):
+  recall@1: 0.9913
+  recall@5: 0.9976
+  recall@10: 0.9992
+  precision@1: 0.9913
+  precision@5: 0.9663
+  precision@10: 0.9325
+  mAP: 0.8776
+  acc_knn5: 0.9796
+
+PEORES 10 CLASES POR AP
+                  recall@1  precision@5     AP
+clase                                         
+CricketShot          0.408        0.396  0.480
+Lunges               0.703        0.649  0.528
+HandstandWalking     0.618        0.576  0.555
+Shotput              0.761        0.683  0.590
+CricketBowling       0.694        0.650  0.609
+BodyWeightSquats     0.667        0.627  0.609
+JumpRope             0.658        0.637  0.634
+Nunchucks            0.600        0.663  0.639
+ThrowDiscus          0.921        0.826  0.653
+JumpingJack          0.784        0.784  0.670
+
+REPORTE DE CLASIFICACIÓN k-NN (macro / weighted)
+              precision  recall  f1-score    support
+accuracy         0.9191  0.9191    0.9191     0.9191
+macro avg        0.9236  0.9191    0.9179  3783.0000
+weighted avg     0.9243  0.9191    0.9184  3783.0000
+
+CONFUSIONES MÁS FRECUENTES DEL k-NN (real -> predicho, fracción de la fila)
+              FrontCrawl -> BreastStroke           0.43
+             CricketShot -> CricketBowling         0.43
+        HandstandWalking -> HandstandPushups       0.26
+           BrushingTeeth -> ShavingBeard           0.25
+             BlowDryHair -> Haircut                0.24
+                JumpRope -> PizzaTossing           0.18
+       BoxingPunchingBag -> BoxingSpeedBag         0.18
+        BodyWeightSquats -> WallPushups            0.17
+             JumpingJack -> BoxingPunchingBag      0.16
+               Hammering -> WallPushups            0.15
+      FieldHockeyPenalty -> FrisbeeCatch           0.15
+          CricketBowling -> CricketShot            0.14
+                  Lunges -> JumpRope               0.14
+            JavelinThrow -> LongJump               0.13
+            CleanAndJerk -> Lunges                 0.12

@@ -1,3 +1,22 @@
 [2026-12-01 11:14:22] Split 1 | train 7912 | val 1625 (grupos [8, 9, 10]) | test 3783
 [2026-12-01 11:14:24] RedSiamesaVideo: 90.6M parámetros (90.6M entrenables) | batch 32 (8 clases x 4 videos)
-[2026-12-01 11:28:32] Época   1 | triplet loss 0.0751 | tripletas/batch 216 | val mAP 0.8282 R@1 0.9920 * | 846s
+[2026-12-01 11:41:34] Split 1 | train 7912 | val 1625 (grupos [8, 9, 10]) | test 3783
+[2026-12-01 11:41:36] RedSiamesaVideo: 90.6M parámetros (90.6M entrenables) | batch 32 (8 clases x 4 videos)
+[2026-12-01 11:44:55] Época   1 | triplet loss 0.0778 | tripletas/batch 233 | val mAP 0.8254 R@1 0.9932 * | 197s
+[2026-12-01 11:47:01] Época   2 | triplet loss 0.0688 | tripletas/batch 44 | val mAP 0.8429 R@1 0.9895 * | 124s
+[2026-12-01 11:49:06] Época   3 | triplet loss 0.0627 | tripletas/batch 24 | val mAP 0.8666 R@1 0.9938 * | 124s
+[2026-12-01 11:51:08] Época   4 | triplet loss 0.0450 | tripletas/batch 14 | val mAP 0.8728 R@1 0.9914 * | 120s
+[2026-12-01 11:53:11] Época   5 | triplet loss 0.0460 | tripletas/batch 12 | val mAP 0.8866 R@1 0.9963 * | 120s
+[2026-12-01 11:55:11] Época   6 | triplet loss 0.0352 | tripletas/batch 8 | val mAP 0.8969 R@1 0.9957 * | 118s
+[2026-12-01 11:57:10] Época   7 | triplet loss 0.0326 | tripletas/batch 7 | val mAP 0.8962 R@1 0.9951 | 118s
+[2026-12-01 11:59:09] Época   8 | triplet loss 0.0291 | tripletas/batch 6 | val mAP 0.8984 R@1 0.9963 * | 117s
+[2026-12-01 12:01:06] Época   9 | triplet loss 0.0268 | tripletas/batch 4 | val mAP 0.9051 R@1 0.9963 * | 115s
+[2026-12-01 12:03:02] Época  10 | triplet loss 0.0190 | tripletas/batch 3 | val mAP 0.9113 R@1 0.9951 * | 114s
+[2026-12-01 12:04:57] Época  11 | triplet loss 0.0168 | tripletas/batch 2 | val mAP 0.9141 R@1 0.9938 * | 113s
+[2026-12-01 12:06:51] Época  12 | triplet loss 0.0151 | tripletas/batch 2 | val mAP 0.9146 R@1 0.9945 * | 113s
+[2026-12-01 12:08:46] Época  13 | triplet loss 0.0168 | tripletas/batch 3 | val mAP 0.9170 R@1 0.9945 * | 113s
+[2026-12-01 12:10:39] Época  14 | triplet loss 0.0118 | tripletas/batch 1 | val mAP 0.9160 R@1 0.9945 | 112s
+[2026-12-01 12:12:32] Época  15 | triplet loss 0.0153 | tripletas/batch 2 | val mAP 0.9163 R@1 0.9945 | 112s
+[2026-12-01 12:12:33] Evaluando en test con mejor.pt (época 13)
+[2026-12-01 12:14:38] TEST test_vs_galeria_train | recall@1: 0.9212 | recall@5: 0.9418 | recall@10: 0.9535 | precision@1: 0.9212 | precision@5: 0.9149 | precision@10: 0.9128 | mAP: 0.9036 | acc_knn5: 0.9194
+[2026-12-01 12:14:38] TEST test_vs_test | recall@1: 0.9913 | recall@5: 0.9976 | recall@10: 0.9992 | precision@1: 0.9913 | precision@5: 0.9663 | precision@10: 0.9325 | mAP: 0.8776 | acc_knn5: 0.9796

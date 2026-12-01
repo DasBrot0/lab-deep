@@ -20,7 +20,7 @@
   "peso_decay": 0.05,
   "paciencia": 5,
   "batch_size_eval": 64,
-  "workers": 6,
+  "workers": 8,
   "nombre": "siamese",
   "benchmark": 0,
   "reanudar": false,
