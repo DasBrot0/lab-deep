@@ -1,0 +1,25 @@
+[2026-12-04 11:14:59] Split 1 | train 7912 | val 1625 (grupos [8, 9, 10]) | test 3783
+[2026-12-04 11:15:00] AutoencoderVideo: 16.8M parámetros | latente de 256 dimensiones
+[2026-12-04 11:16:59] Época   1 | MSE train 0.8795 | MSE val 0.6118 * | 119s
+[2026-12-04 11:17:35] Época   2 | MSE train 0.4984 | MSE val 0.5276 * | 35s
+[2026-12-04 11:17:57] Época   3 | MSE train 0.4376 | MSE val 0.4458 * | 22s
+[2026-12-04 11:18:36] Época   4 | MSE train 0.3844 | MSE val 0.4110 * | 38s
+[2026-12-04 11:18:56] Época   5 | MSE train 0.3614 | MSE val 0.3962 * | 20s
+[2026-12-04 11:19:35] Época   6 | MSE train 0.3460 | MSE val 0.3786 * | 38s
+[2026-12-04 11:19:56] Época   7 | MSE train 0.3329 | MSE val 0.3627 * | 21s
+[2026-12-04 11:20:35] Época   8 | MSE train 0.3225 | MSE val 0.3647 | 38s
+[2026-12-04 11:20:56] Época   9 | MSE train 0.3135 | MSE val 0.3496 * | 21s
+[2026-12-04 11:21:35] Época  10 | MSE train 0.3085 | MSE val 0.3401 * | 39s
+[2026-12-04 11:21:55] Época  11 | MSE train 0.2989 | MSE val 0.3322 * | 20s
+[2026-12-04 11:22:34] Época  12 | MSE train 0.2943 | MSE val 0.3305 * | 39s
+[2026-12-04 11:22:56] Época  13 | MSE train 0.2892 | MSE val 0.3249 * | 21s
+[2026-12-04 11:23:35] Época  14 | MSE train 0.2863 | MSE val 0.3208 * | 39s
+[2026-12-04 11:23:56] Época  15 | MSE train 0.2821 | MSE val 0.3183 * | 21s
+[2026-12-04 11:24:35] Época  16 | MSE train 0.2802 | MSE val 0.3166 * | 38s
+[2026-12-04 11:24:56] Época  17 | MSE train 0.2793 | MSE val 0.3160 * | 21s
+[2026-12-04 11:25:35] Época  18 | MSE train 0.2770 | MSE val 0.3147 * | 39s
+[2026-12-04 11:25:56] Época  19 | MSE train 0.2772 | MSE val 0.3144 * | 21s
+[2026-12-04 11:26:35] Época  20 | MSE train 0.2761 | MSE val 0.3146 | 39s
+[2026-12-04 11:26:36] Autoencoder: mejor.pt de la época 19
+[2026-12-04 11:28:08] XGBoost: 107 rondas | val acc 0.1748
+[2026-12-04 11:29:30] TEST | top1: 0.1946 | top5: 0.3915 | acc_promedio_por_clase: 0.1962 | f1_macro: 0.1777 | n_videos: 3783 | vistas_por_video: 4 | epoca_mejor: 19 | rondas_xgboost: 107
