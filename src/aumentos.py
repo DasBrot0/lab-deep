@@ -46,15 +46,31 @@ class AumentoVideoGPU:
         arriba, izq = (alto - self.tam) // 2, (ancho - self.tam) // 2
         return x[..., arriba:arriba + self.tam, izq:izq + self.tam]
 
+    def par_denoising(self, clips):
+        """
+        Para el autoencoder denoising: devuelve (entrada_corrupta, objetivo_limpio).
+        El recorte y el volteo son los MISMOS en ambos (el objetivo está alineado con la
+        entrada); brillo/contraste y borrado aleatorio se aplican solo a la entrada.
+        """
+        x = clips.permute(0, 1, 4, 2, 3).float().div_(255)
+        limpio = torch.stack([self._geometrico(clip) for clip in x])
+        corrupto = torch.stack([self._fotometrico(clip) for clip in limpio])
+        return (corrupto - self.media) / self.std, (limpio - self.media) / self.std
+
     # --- Entrenamiento (un clip [T, C, H, W]) ---
     def _aumentar_clip(self, clip):
+        return self._fotometrico(self._geometrico(clip))
+
+    def _geometrico(self, clip):
         i, j, h, w = RandomResizedCrop.get_params(clip, self.escala, self.relacion)
         # antialias=False: el kernel CUDA con antialias provocó "illegal memory access" en Windows
         clip = TF.resized_crop(clip, i, j, h, w, [self.tam, self.tam], antialias=False)
 
         if torch.rand(1).item() < 0.5:
             clip = clip.flip(-1)
+        return clip
 
+    def _fotometrico(self, clip):
         if self.intensidad_color > 0:
             brillo = 1 + (torch.rand(1, device=clip.device) * 2 - 1) * self.intensidad_color
             contraste = 1 + (torch.rand(1, device=clip.device) * 2 - 1) * self.intensidad_color

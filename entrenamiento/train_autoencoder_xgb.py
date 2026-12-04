@@ -19,6 +19,14 @@ Uso:
     python entrenamiento/train_autoencoder_xgb.py                    # split 1
     python entrenamiento/train_autoencoder_xgb.py --benchmark 50     # mide velocidad y termina
     python entrenamiento/train_autoencoder_xgb.py --solo_evaluar     # reusa mejor.pt: solo latentes + XGBoost
+    python entrenamiento/train_autoencoder_xgb.py --denoising        # autoencoder denoising (ver abajo)
+
+Variante denoising (--denoising): brillo/contraste y borrado aleatorio se aplican SOLO a la
+entrada, y la pérdida es el MSE contra el clip limpio (mismo recorte y volteo, sin corrupción).
+Así el autoencoder tiene que "deshacer" esas perturbaciones y el latente se vuelve invariante a
+ellas. La pérdida de val (selección de mejor.pt) se mide igual que en el normal (clip limpio ->
+clip limpio, recorte central) para que las dos variantes sean comparables; los latentes también
+se extraen siempre del clip limpio.
 """
 import argparse
 import sys
@@ -62,6 +70,9 @@ def parsear_argumentos():
     p.add_argument("--lr", type=float, default=1e-3)
     p.add_argument("--peso_decay", type=float, default=0.05)
     p.add_argument("--paciencia", type=int, default=5, help="Early stopping sobre la pérdida de reconstrucción en val")
+    p.add_argument("--denoising", action="store_true", help="Corrompe solo la entrada y reconstruye el clip limpio")
+    p.add_argument("--intensidad_color", type=float, default=0.4, help="Brillo/contraste de la entrada (solo con --denoising)")
+    p.add_argument("--prob_borrado", type=float, default=0.5, help="Prob. de borrado aleatorio de la entrada (solo con --denoising)")
     # --- XGBoost ---
     p.add_argument("--arboles", type=int, default=1000, help="Rondas máximas de boosting")
     p.add_argument("--profundidad_arbol", type=int, default=6)
@@ -69,7 +80,9 @@ def parsear_argumentos():
     p.add_argument("--paciencia_xgb", type=int, default=30, help="Early stopping sobre mlogloss en val")
     # --- Ejecución ---
     p.add_argument("--workers", type=int, default=8)
-    p.add_argument("--nombre", default="autoencoder_xgb")
+    p.add_argument("--fraccion_gpu", type=float, default=0.0,
+                   help="Si > 0: tope de memoria de GPU para este proceso (p. ej. 0.35 para correr 2 a la vez)")
+    p.add_argument("--nombre", default=None, help="Por defecto autoencoder_xgb o autoencoder_denoising_xgb")
     p.add_argument("--benchmark", type=int, default=0, help="Si > 0: mide N pasos del autoencoder y termina")
     p.add_argument("--reanudar", action="store_true")
     p.add_argument("--solo_evaluar", action="store_true", help="No entrena el autoencoder: usa mejor.pt")
@@ -79,11 +92,15 @@ def parsear_argumentos():
 # =========================================================
 # Etapa 1: autoencoder
 # =========================================================
-def paso_autoencoder(modelo, clips, aumento, optimizador, programador, scaler, dtype):
-    x = aumento(clips.to(DISPOSITIVO, non_blocking=True))
+def paso_autoencoder(modelo, clips, aumento, optimizador, programador, scaler, dtype, denoising=False):
+    clips = clips.to(DISPOSITIVO, non_blocking=True)
+    if denoising:
+        x, objetivo = aumento.par_denoising(clips)   # entrada corrupta, objetivo limpio
+    else:
+        x = objetivo = aumento(clips)
     with torch.autocast("cuda", dtype=dtype):
         reconstruccion = modelo(x)
-    perdida = F.mse_loss(reconstruccion.float(), x)
+    perdida = F.mse_loss(reconstruccion.float(), objetivo)
 
     optimizador.zero_grad(set_to_none=True)
     if scaler is not None:
@@ -122,7 +139,8 @@ def entrenar_autoencoder(modelo, cargador_train, cargador_val, aumento_train, au
                                      args.epocas_calentamiento * pasos_por_epoca)
 
     def paso(clips, y):
-        return paso_autoencoder(modelo, clips, aumento_train, optimizador, programador, scaler, dtype)
+        return paso_autoencoder(modelo, clips, aumento_train, optimizador, programador, scaler, dtype,
+                                args.denoising)
 
     if args.benchmark > 0:
         modelo.train()
@@ -204,7 +222,13 @@ def entrenar_xgboost(z_train, y_train, z_val, y_val, args, registro):
 # =========================================================
 def main():
     args = parsear_argumentos()
+    if args.nombre is None:
+        args.nombre = "autoencoder_denoising_xgb" if args.denoising else "autoencoder_xgb"
     configurar_semilla(config.SEMILLA)
+    if args.fraccion_gpu > 0:
+        # sin tope, el caché de PyTorch + el autotuner de cuDNN reservan ~28 GB aunque el modelo use ~5;
+        # con 2 procesos se llena la VRAM y Windows (WDDM) pagina a RAM: todo se vuelve lentísimo
+        torch.cuda.set_per_process_memory_fraction(args.fraccion_gpu)
     dir_salida = dir_experimento(args.nombre, args.split)
     dir_salida.mkdir(parents=True, exist_ok=True)
     registro = Registro(dir_salida)
@@ -225,13 +249,15 @@ def main():
                               max(1, args.workers // 2), desfase=desfase)
 
     media, std = (0.485, 0.456, 0.406), (0.229, 0.224, 0.225)
-    aumento_train = AumentoVideoGPU(args.tam, media, std, entrenamiento=True, escala=(0.5, 1.0))
+    corrupcion = dict(intensidad_color=args.intensidad_color, prob_borrado=args.prob_borrado) if args.denoising else {}
+    aumento_train = AumentoVideoGPU(args.tam, media, std, entrenamiento=True, escala=(0.5, 1.0), **corrupcion)
     aumento_eval = AumentoVideoGPU(args.tam, media, std, entrenamiento=False)
 
     # --- Etapa 1: autoencoder ---
     modelo = AutoencoderVideo(args.frames, args.tam, args.dim_latente).to(DISPOSITIVO)
     total, _ = contar_parametros(modelo)
-    registro(f"AutoencoderVideo: {total:.1f}M parámetros | latente de {args.dim_latente} dimensiones")
+    registro(f"AutoencoderVideo: {total:.1f}M parámetros | latente de {args.dim_latente} dimensiones"
+             + (f" | denoising (color {args.intensidad_color}, borrado p={args.prob_borrado})" if args.denoising else ""))
     if not args.solo_evaluar:
         entrenar_autoencoder(modelo, cargador_train, cargador_eval(particiones["val"]),
                              aumento_train, aumento_eval, args, dir_salida, registro)
