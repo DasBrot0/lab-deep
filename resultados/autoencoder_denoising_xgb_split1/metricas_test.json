@@ -1,0 +1,10 @@
+{
+  "top1": 0.2090933121860957,
+  "top5": 0.4282315622521808,
+  "acc_promedio_por_clase": 0.2112016662801822,
+  "f1_macro": 0.19009134109531495,
+  "n_videos": 3783,
+  "vistas_por_video": 4,
+  "epoca_mejor": 19,
+  "rondas_xgboost": 84
+}
