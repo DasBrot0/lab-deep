@@ -3,6 +3,7 @@ Modelos:
   1. ViTVideoDesdeCero     -> ViT de video entrenado desde cero (estilo ViViT, tubelets + atención espacio-temporal)
   2. ViTVideoPreentrenado  -> ViT de imágenes preentrenado (timm) aplicado por frame + transformer temporal
   3. RedSiamesaVideo       -> codificador (2) + proyección a embeddings L2 para triplet loss / recuperación
+  4. AutoencoderVideo      -> encoder-decoder convolucional 3D; su vector latente se clasifica con XGBoost
 """
 import timm
 import torch
@@ -204,6 +205,49 @@ class RedSiamesaVideo(nn.Module):
     def forward(self, x):
         emb = self.embedding(self.codificador.caracteristicas(x))
         return F.normalize(emb.float(), p=2, dim=1)
+
+
+# =========================================================
+# 4. Autoencoder de video (encoder-decoder)
+# =========================================================
+def _bloque_conv3d(entrada, salida, transpuesta=False):
+    """Conv3d (o ConvTranspose3d) que reduce (o duplica) T, H y W a la mitad, + BatchNorm + GELU."""
+    conv = (nn.ConvTranspose3d(entrada, salida, 4, stride=2, padding=1) if transpuesta
+            else nn.Conv3d(entrada, salida, 3, stride=2, padding=1))
+    return nn.Sequential(conv, nn.BatchNorm3d(salida), nn.GELU())
+
+
+class AutoencoderVideo(nn.Module):
+    """
+    Autoencoder convolucional 3D. Se entrena SIN etiquetas (reconstruir el clip) y el
+    vector latente se usa después como representación del video (p. ej. para XGBoost).
+
+        clip [B, 16, 3, 112, 112] -> encoder (Conv3d) -> [B, 256, 2, 7, 7] -> Linear -> latente [B, dim_latente]
+        latente -> Linear -> [B, 256, 2, 7, 7] -> decoder (ConvTranspose3d) -> clip reconstruido
+    """
+
+    def __init__(self, frames=16, tam=112, dim_latente=256, canales=(32, 64, 128, 256)):
+        super().__init__()
+        c1, c2, c3, c4 = canales
+        self.forma = (c4, frames // 8, tam // 16, tam // 16)   # 1 reducción espacial extra en la 1ª capa
+        dim_plana = c4 * (frames // 8) * (tam // 16) ** 2
+
+        self.encoder = nn.Sequential(
+            nn.Conv3d(3, c1, 3, stride=(1, 2, 2), padding=1), nn.BatchNorm3d(c1), nn.GELU(),
+            _bloque_conv3d(c1, c2), _bloque_conv3d(c2, c3), _bloque_conv3d(c3, c4),
+            nn.Flatten(), nn.Linear(dim_plana, dim_latente),
+        )
+        self.decoder = nn.Sequential(
+            nn.Linear(dim_latente, dim_plana), nn.Unflatten(1, self.forma),
+            _bloque_conv3d(c4, c3, True), _bloque_conv3d(c3, c2, True), _bloque_conv3d(c2, c1, True),
+            nn.ConvTranspose3d(c1, 3, (3, 4, 4), stride=(1, 2, 2), padding=1),
+        )
+
+    def codificar(self, x):                           # x: [B, T, C, H, W]
+        return self.encoder(x.transpose(1, 2))        # [B, dim_latente]
+
+    def forward(self, x):
+        return self.decoder(self.codificar(x)).transpose(1, 2)   # [B, T, C, H, W]
 
 
 def contar_parametros(modelo):

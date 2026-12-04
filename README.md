@@ -7,6 +7,7 @@ Reconocimiento de acciones en video sobre **UCF-101** (13 320 videos, 101 clases
 | ViT de video **desde cero** | `entrenamiento/train_vit_scratch.py` | ViViT con tubelets 2×16×16, 16 frames de 112×112, sin preentrenamiento |
 | ViT **preentrenado** | `entrenamiento/train_vit_pretrained.py` | ViT-B/16 de ImageNet (timm) aplicado por frame (8 frames de 224×224) + transformer temporal |
 | **Red siamesa** | `entrenamiento/train_siamese.py` | Codificador ViT preentrenado + embedding de 128 dimensiones con triplet loss, para **recuperar videos similares** |
+| **Autoencoder + XGBoost** | `entrenamiento/train_autoencoder_xgb.py` | Encoder-decoder Conv3D (16 frames de 112×112) entrenado sin etiquetas; su vector latente de 256 dimensiones se clasifica con XGBoost |
 
 El preprocesamiento está separado del entrenamiento: los videos se decodifican **una sola vez** a archivos `.npy`, y todos los entrenamientos leen de ahí.
 
@@ -96,6 +97,7 @@ Los tres scripts son independientes y **se pueden correr en paralelo**, en la mi
 python entrenamiento/train_vit_scratch.py
 python entrenamiento/train_vit_pretrained.py
 python entrenamiento/train_siamese.py        # usa resultados/vit_pretrained_split1/mejor.pt si existe
+python entrenamiento/train_autoencoder_xgb.py
 ```
 
 Opciones comunes a los tres scripts:

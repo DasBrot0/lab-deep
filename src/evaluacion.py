@@ -1,5 +1,5 @@
 """
-Evaluación final en test de un clasificador (usado por los dos scripts de ViT).
+Evaluación final en test de los clasificadores (ViT desde cero, ViT preentrenado y autoencoder + XGBoost).
 """
 from pathlib import Path
 
@@ -31,14 +31,21 @@ def evaluar_clasificador_en_test(modelo, args, formato, posiciones_test, indice,
                               args.workers, desfase=d)
 
     probs, y, pos = predecir_multivista(modelo, cargador_desfase, n_desfases, aumento_eval, dtype)
+    graficar_historial(estado["historial"], dir_salida / "curvas.png")
+    return guardar_resultados_test(probs, y, pos, indice, nombres_clases, dir_salida, registro,
+                                   vistas_por_video=2 * n_desfases, epoca_mejor=estado["epoca"])
 
-    metricas = metricas_clasificacion(probs, y)
-    metricas["vistas_por_video"] = 2 * n_desfases
-    metricas["epoca_mejor"] = estado["epoca"]
+
+def guardar_resultados_test(probs, y, pos, indice, nombres_clases, dir_salida, registro, **extra):
+    """
+    Guarda las salidas comunes a todos los clasificadores a partir de las probabilidades de test:
+    metricas_test.json (+ `extra`), reporte_clasificacion.csv, matriz_confusion.png y predicciones_test.csv.
+    """
+    dir_salida = Path(dir_salida)
+    metricas = {**metricas_clasificacion(probs, y), **extra}
     guardar_json(metricas, dir_salida / "metricas_test.json")
     guardar_reporte_clasificacion(probs, y, nombres_clases, dir_salida / "reporte_clasificacion.csv")
     graficar_matriz_confusion(probs, y, nombres_clases, dir_salida / "matriz_confusion.png")
-    graficar_historial(estado["historial"], dir_salida / "curvas.png")
 
     pd.DataFrame({
         "video": indice["video"].to_numpy()[pos],
